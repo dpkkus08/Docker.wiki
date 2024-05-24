@@ -204,7 +204,7 @@ nginx-image
 
 * > docker push deepakkushwah/nginx:1.0
 
- 
+* > sudo docker ps -a --size
 
 
 
