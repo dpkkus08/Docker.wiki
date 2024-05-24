@@ -146,7 +146,7 @@ Press esc key and :wq for save and close
 
 ## Create a file name config
 
-> vi config
+* vi config
 
 # Copy the following configurations to the config file.
 
@@ -165,7 +165,7 @@ Press esc key and :wq for save and close
 
 # Choose a Base Image Create the Dockerfile
 
-> vi Dockerfile
+* vi Dockerfile
 
 Here’s the simple Dockerfile content for our use case. Add the content to the Dockerfile.
 
@@ -184,27 +184,27 @@ nginx-image
     ├── default
     └── index.html
 
-> docker build -t nginx:1.0 .
+* docker build -t nginx:1.0 .
 
-`> docker build -t nginx /path/to/folder` 
+* `> docker build -t nginx /path/to/folder` 
 
-> docker images
+* docker images
 
-> docker run -d -p 9090:80 --name webserver nginx:1.0 
+* docker run -d -p 9090:80 --name webserver nginx:1.0 
 
-> docker ps
+* docker ps
 
 # Push Docker Image To Docker Hub
 
-> docker login
+* docker login
 
-> docker tag nginx:1.0 deepakkushwah/nginx:1.0
+* docker tag nginx:1.0 deepakkushwah/nginx:1.0
 
-> docker images
+* docker images
 
-> docker push deepakkushwah/nginx:1.0
+* docker push deepakkushwah/nginx:1.0
 
-> 
+ 
 
 
 
