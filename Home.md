@@ -170,9 +170,9 @@ Press esc key and :wq for save and close
 Here’s the simple Dockerfile content for our use case. Add the content to the Dockerfile.
 
 FROM ubuntu:18.04  
-LABEL maintainer="contact@devopscube.com" 
+LABEL maintainer="kushwah.dpk08@gmail.com" 
 RUN  apt-get -y update && apt-get -y install nginx
-COPY files/config /etc/nginx/sites-available/config
+COPY files/config /etc/nginx/sites-available/default
 COPY files/index.html /usr/share/nginx/html/index.html
 EXPOSE 80
 CMD ["/usr/sbin/nginx", "-g", "daemon off;"]
@@ -181,7 +181,7 @@ CMD ["/usr/sbin/nginx", "-g", "daemon off;"]
 nginx-image
 ├── Dockerfile
 └── files
-    ├── default
+    ├── config
     └── index.html
 
 * > docker build -t nginx:1.0 .
