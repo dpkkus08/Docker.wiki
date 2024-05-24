@@ -3,41 +3,41 @@ https://docs.docker.com/engine/install/ubuntu/
 
 Uninstall old versions - Run the following command to uninstall all conflicting packages:(https://docs.docker.com/engine/install/ubuntu/#uninstall-old-versions)
 
-* for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do sudo apt-get remove $pkg; done
+* > for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do sudo apt-get remove $pkg; done
 
 ****Set up Docker's apt repository.****
 
 # Add Docker's official GPG key:
-* sudo apt-get update
-* sudo apt-get install ca-certificates curl
-* sudo install -m 0755 -d /etc/apt/keyrings
-* sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
-* sudo chmod a+r /etc/apt/keyrings/docker.asc
+* > sudo apt-get update
+* > sudo apt-get install ca-certificates curl
+* > sudo install -m 0755 -d /etc/apt/keyrings
+* > sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+* > sudo chmod a+r /etc/apt/keyrings/docker.asc
 
 # Add the repository to Apt sources:
-*  echo \
+*  > echo \
   "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
   $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
   sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-* sudo apt-get update
+* > sudo apt-get update
 
 ****Install the Docker packages.****
 
-* sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+* > sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
 ****Verify that the Docker Engine installation is successful by running the hello-world image.****
 
-* sudo docker run hello-world
+* > sudo docker run hello-world
 
 # ****Building Docker Image****
 
 ## Step 1: Create the required Files and folders
 Create a folder named nginx-image and create a folder named files
 
-* mkdir nginx-image && cd nginx-image
-* mkdir files
-* Create a .dockerignore file
-* touch .dockerignore
+* > mkdir nginx-image && cd nginx-image
+* > mkdir files
+* > Create a .dockerignore file
+* > touch .dockerignore
 
 ##  Step 2: Create a sample HTML file and config file
 When we build a Docker image for real-time projects, it includes the code and application configuration files.
@@ -46,11 +46,11 @@ For demonstration purposes, we will create a simple HTML file and a configuratio
 
 ## cd into the files folder
 
-* cd files
+* > cd files
 
 ## Create a index.html file
 
-* vi index.html
+* > vi index.html
 
 ## Copy the following contents to the index.html and save the file.
 
@@ -146,7 +146,7 @@ Press esc key and :wq for save and close
 
 ## Create a file name config
 
-* vi config
+* > vi config
 
 # Copy the following configurations to the config file.
 
@@ -165,7 +165,7 @@ Press esc key and :wq for save and close
 
 # Choose a Base Image Create the Dockerfile
 
-* vi Dockerfile
+* > vi Dockerfile
 
 Here’s the simple Dockerfile content for our use case. Add the content to the Dockerfile.
 
@@ -184,25 +184,25 @@ nginx-image
     ├── default
     └── index.html
 
-* docker build -t nginx:1.0 .
+* > docker build -t nginx:1.0 .
 
 * `> docker build -t nginx /path/to/folder` 
 
-* docker images
+* > docker images
 
-* docker run -d -p 9090:80 --name webserver nginx:1.0 
+* > docker run -d -p 9090:80 --name webserver nginx:1.0 
 
-* docker ps
+* > docker ps
 
 # Push Docker Image To Docker Hub
 
-* docker login
+* > docker login
 
-* docker tag nginx:1.0 deepakkushwah/nginx:1.0
+* > docker tag nginx:1.0 deepakkushwah/nginx:1.0
 
-* docker images
+* > docker images
 
-* docker push deepakkushwah/nginx:1.0
+* > docker push deepakkushwah/nginx:1.0
 
  
 
