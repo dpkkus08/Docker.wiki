@@ -142,3 +142,72 @@ For demonstration purposes, we will create a simple HTML file and a configuratio
 </body>
 </html>
 
+Press esc key and :wq for save and close
+
+## Create a file name config
+
+> vi config
+
+# Copy the following configurations to the config file.
+
+ server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    
+    root /usr/share/nginx/html;
+    index index.html index.htm;
+
+    server_name _;
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+
+# Choose a Base Image Create the Dockerfile
+
+> vi Dockerfile
+
+Here’s the simple Dockerfile content for our use case. Add the content to the Dockerfile.
+
+FROM ubuntu:18.04  
+LABEL maintainer="contact@devopscube.com" 
+RUN  apt-get -y update && apt-get -y install nginx
+COPY files/config /etc/nginx/sites-available/config
+COPY files/index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+CMD ["/usr/sbin/nginx", "-g", "daemon off;"]
+
+# Building Docker Image
+nginx-image
+├── Dockerfile
+└── files
+    ├── default
+    └── index.html
+
+> docker build -t nginx:1.0 .
+
+`> docker build -t nginx /path/to/folder` 
+
+> docker images
+
+> docker run -d -p 9090:80 --name webserver nginx:1.0 
+
+> docker ps
+
+# Push Docker Image To Docker Hub
+
+> docker login
+
+> docker tag nginx:1.0 deepakkushwah/nginx:1.0
+
+> docker images
+
+> docker push deepakkushwah/nginx:1.0
+
+> 
+
+
+
+
+
+
