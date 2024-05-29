@@ -52,7 +52,7 @@ For demonstration purposes, we will create a simple HTML file and a configuratio
 
 * > vi index.html
 
-## Copy the following contents to the index.html from https://github.com/dpkkus08/Docker.git and save the file.
+## Copy the following contents to the index.html from bakery website.html and save the file.
 
 
 
