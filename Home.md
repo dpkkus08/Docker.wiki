@@ -36,7 +36,7 @@ Create a folder named nginx-image and create a folder named files
 
 * > mkdir nginx-image && cd nginx-image
 * > mkdir files
-* > Create a .dockerignore file
+# Create a .dockerignore file
 * > touch .dockerignore
 
 ##  Step 2: Create a sample HTML file and config file
@@ -54,7 +54,20 @@ For demonstration purposes, we will create a simple HTML file and a configuratio
 
 ## Copy the following contents to the index.html from bakery website.html and save the file.
 
+# Create a file name config
 
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    
+    root /usr/share/nginx/html;
+    index index.html index.htm;
+
+    server_name _;
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
 
 # Choose a Base Image Create the Dockerfile
 
@@ -87,6 +100,9 @@ nginx-image
 
 * > docker ps
 
+* > sudo docker exec -it a6bddba3be68 bash
+
+
 # Push Docker Image To Docker Hub
 
 * > docker login
@@ -98,6 +114,43 @@ nginx-image
 * > docker push deepakkushwah/nginx:1.0
 
 * > sudo docker ps -a --size
+
+
+# # # # # # # # # # # # # # # # # # # # # # 
+
+   89  docker build -t my-apache2 .
+   90  sudo docker build -t my-apache2 .
+   91  ocker run -d --name my-running-app -p 8080:80 my-apache2
+   92  sudo docker run -d --name my-running-app -p 8080:80 my-apache2
+   93  sudo docker ps -a
+   94  sudo docker exec -it 312664f8d1f7 bash
+
+
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+
+    root /usr/local/apache2/htdocs;
+    index index.html index.htm;
+
+    server_name _;
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+
+
+
+ubuntu@docker:~$ sudo cat webapp1/dockerfile
+FROM httpd:2.4
+
+COPY files/index.html /usr/local/apache2/htdocs/
+COPY files/config /etc/apache2/sites-available/000-default.conf
+
+######################################################################
+
+
+
 
 
 
