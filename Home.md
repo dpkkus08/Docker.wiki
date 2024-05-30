@@ -118,9 +118,7 @@ nginx-image
 
 # # # # # # # # # # # # # # # # # # # # # # 
 
-   89  docker build -t my-apache2 .
    90  sudo docker build -t my-apache2 .
-   91  ocker run -d --name my-running-app -p 8080:80 my-apache2
    92  sudo docker run -d --name my-running-app -p 8080:80 my-apache2
    93  sudo docker ps -a
    94  sudo docker exec -it 312664f8d1f7 bash
@@ -148,6 +146,7 @@ COPY files/index.html /usr/local/apache2/htdocs/
 COPY files/config /etc/apache2/sites-available/000-default.conf
 
 ######################################################################
+
 
 
 
